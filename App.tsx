@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { StatusBar } from 'expo-status-bar';
+import SplashScreen from './src/components/SplashScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import PuzzleScreen from './src/screens/PuzzleScreen';
 import DifficultySelectionScreen from './src/screens/DifficultySelectionScreen';
@@ -10,6 +11,21 @@ import { RootStackParamList } from './src/types/navigation';
 const Stack = createStackNavigator<RootStackParamList>();
 
 export default function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  const handleSplashFinish = () => {
+    setIsLoading(false);
+  };
+
+  if (isLoading) {
+    return (
+      <>
+        <StatusBar style="light" />
+        <SplashScreen onFinish={handleSplashFinish} />
+      </>
+    );
+  }
+
   return (
     <>
       <StatusBar style="light" />

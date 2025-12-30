@@ -26,7 +26,12 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "75fd363f-6fbf-4b9b-8e0b-5892940f6fc3"
+      }
+    },
+    "owner": "hafizsabir"
   }
 }
-

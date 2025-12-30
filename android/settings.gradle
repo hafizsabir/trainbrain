@@ -1,0 +1,19 @@
+pluginManagement {
+    def reactNativeGradlePlugin = new File(rootDir.parentFile, "node_modules/@react-native/gradle-plugin")
+    includeBuild(reactNativeGradlePlugin)
+    
+    def expoPluginsPath = new File(rootDir.parentFile, "node_modules/expo-modules-autolinking/android/expo-gradle-plugin")
+    includeBuild(expoPluginsPath)
+    
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = "TrainBrain"
+
+apply from: file("../node_modules/expo/scripts/autolinking.gradle")
+
+include(":app")
